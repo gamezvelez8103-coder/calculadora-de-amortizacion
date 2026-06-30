@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Amortización de Activos - BanEcuador</title>
+    <!-- Tailwind CSS para el diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js para la visualización gráfica de la amortización -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome para iconos atractivos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4', // Tonalidad verde para combinar con la identidad de BanEcuador
+                            100: '#dcfce7',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full text-slate-800 flex flex-col font-sans">
+
+    <!-- Encabezado de la Aplicación -->
+    <header class="bg-gradient-to-r from-primary-800 to-primary-600 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/10 p-2.5 rounded-lg backdrop-blur-sm">
+                    <i class="fa-solid fa-building-columns text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">AmortiTech <span class="text-yellow-300 font-medium">Ecuador</span></h1>
+                    <p class="text-xs text-primary-100">Simulador de Créditos y Amortización de Activos</p>
+                </div>
+            </div>
+            <div class="text-xs sm:text-sm bg-white/15 px-3 py-1.5 rounded-full backdrop-blur-sm border border-white/10 flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse"></span>
+                <span>Crédito Productivo: $20,000 | 5 Años | 5.00% | Alemán</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <!-- Sección de Préstamos Rápidos de BanEcuador -->
+        <div class="mb-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex items-center gap-2 pb-4 mb-4 border-b border-slate-100">
+                <i class="fa-solid fa-piggy-bank text-primary-600 text-lg"></i>
+                <h2 class="text-lg font-bold text-slate-900">Simulador Rápido: Líneas de Crédito BanEcuador</h2>
+            </div>
+            <p class="text-sm text-slate-500 mb-4">
+                Selecciona una de las opciones preestablecidas de BanEcuador para configurar de forma inmediata los valores promedio de tasa, plazo y frecuencia de pago recomendados por el banco.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Preset 1: Microcrédito (Tu solicitud actual) -->
+                <button type="button" onclick="applyBanEcuadorPreset('micro')" 
+                    class="group text-left p-4 rounded-xl border border-primary-600 bg-primary-50/50 hover:bg-primary-50 transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-primary-700 bg-primary-100/70 px-2.5 py-1 rounded-full">Crédito Productivo</span>
+                            <i class="fa-solid fa-store text-primary-600"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm">Crédito de Producción / Emprendedor</h4>
+                        <p class="text-xs text-slate-500 mt-1">Configurado en $20,000, 5 años, tasa de 5.00% y amortización alemana.</p>
+                    </div>
+                    <div class="mt-4 pt-2 border-t border-slate-200 w-full flex justify-between items-center text-xs text-slate-400">
+                        <span>Tasa: <strong class="text-slate-700">5.00%</strong></span>
+                        <span>Plazo: <strong class="text-slate-700">5 años</strong></span>
+                    </div>
+                </button>
+
+                <!-- Preset 2: Crédito Agropecuario -->
+                <button type="button" onclick="applyBanEcuadorPreset('agro')" 
+                    class="group text-left p-4 rounded-xl border border-slate-200 hover:border-primary-600 hover:bg-primary-50/50 transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100/70 px-2.5 py-1 rounded-full">Sector Agro</span>
+                            <i class="fa-solid fa-wheat-awn text-slate-400 group-hover:text-primary-600"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm">Crédito de Fomento Agropecuario</h4>
+                        <p class="text-xs text-slate-500 mt-1">Para compra de ganado, cultivos, tractores o sistemas de riego.</p>
+                    </div>
+                    <div class="mt-4 pt-2 border-t border-slate-100 w-full flex justify-between items-center text-xs text-slate-400">
+                        <span>Tasa: <strong class="text-slate-700">11.00%</strong></span>
+                        <span>Plazo: <strong class="text-slate-700">8 años</strong></span>
+                    </div>
+                </button>
+
+                <!-- Preset 3: PYMES -->
+                <button type="button" onclick="applyBanEcuadorPreset('pyme')" 
+                    class="group text-left p-4 rounded-xl border border-slate-200 hover:border-primary-600 hover:bg-primary-50/50 transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-amber-700 bg-amber-100/70 px-2.5 py-1 rounded-full">PyMEs</span>
+                            <i class="fa-solid fa-industry text-slate-400 group-hover:text-primary-600"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm">Crédito PYME Comercial</h4>
+                        <p class="text-xs text-slate-500 mt-1">Orientado a pequeñas y medianas empresas para maquinaria industrial.</p>
+                    </div>
+                    <div class="mt-4 pt-2 border-t border-slate-100 w-full flex justify-between items-center text-xs text-slate-400">
+                        <span>Tasa: <strong class="text-slate-700">11.25%</strong></span>
+                        <span>Plazo: <strong class="text-slate-700">7 años</strong></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Columna del Formulario de Entrada (1/3) -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center gap-2 pb-4 mb-6 border-b border-slate-100">
+                        <i class="fa-solid fa-sliders text-primary-600 text-lg"></i>
+                        <h2 class="text-lg font-semibold text-slate-900">Parámetros del Activo</h2>
+                    </div>
+
+                    <!-- Mensaje de error personalizado dentro de la interfaz para evitar alertas molestas -->
+                    <div id="errorAlert" class="hidden bg-rose-50 border border-rose-200 text-rose-800 p-3 rounded-lg text-xs mb-4">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> <span id="errorMessage"></span>
+                    </div>
+
+                    <form id="amortizationForm" class="space-y-4" onsubmit="event.preventDefault(); calculateAmortization();">
+                        <!-- Nombre del Activo -->
+                        <div>
+                            <label for="assetName" class="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Nombre del Activo</label>
+                            <div class="relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <input type="text" id="assetName" required 
+                                    class="block w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600 transition-all duration-200" 
+                                    placeholder="Ej. Tractor, Local Comercial, etc." value="Crédito Productivo BanEcuador">
+                            </div>
+                        </div>
+
+                        <!-- Costo / Valor Inicial -->
+                        <div>
+                            <label for="assetCost" class="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Valor Inicial / Costo ($ USD)</label>
+                            <div class="relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-semibold">$</div>
+                                <input type="number" id="assetCost" step="0.01" min="1" required
+                                    class="block w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600 transition-all duration-200" 
+                                    placeholder="0.00" value="20000">
+                            </div>
+                        </div>
+
+                        <!-- Plazo en Años -->
+                        <div>
+                            <label for="termYears" class="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Plazo de Pago (Años)</label>
+                            <div class="relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                                <input type="number" id="termYears" min="1" max="50" required
+                                    class="block w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600 transition-all duration-200" 
+                                    placeholder="Años" value="5">
+                            </div>
+                        </div>
+
+                        <!-- Interés Anual -->
+                        <div>
+                            <label for="annualInterest" class="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Tasa de Interés Anual (%)</label>
+                            <div class="relative rounded-md shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-percent"></i>
+                                </div>
+                                <input type="number" id="annualInterest" step="0.01" min="0" max="100" required
+                                    class="block w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600 transition-all duration-200" 
+                                    placeholder="0.00" value="5.00">
+                            </div>
+                        </div>
+
+                        <!-- Frecuencia de Pago -->
+                        <div>
+                            <label for="frequency" class="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Frecuencia de Pago</label>
+                            <select id="frequency" 
+                                class="block w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600 transition-all duration-200">
+                                <option value="12" selected>Mensual (12 pagos/año)</option>
+                                <option value="4">Trimestral (4 pagos/año)</option>
+                                <option value="2">Semestral (2 pagos/año)</option>
+                                <option value="1">Anual (1 pago/año)</option>
+                            </select>
+                        </div>
+
+                        <!-- Método de Amortización -->
+                        <div>
+                            <label for="method" class="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Sistema de Amortización</label>
+                            <select id="method" 
+                                class="block w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600 transition-all duration-200">
+                                <option value="french">Sistema Francés (Cuota Fija)</option>
+                                <option value="german" selected>Sistema Alemán (Amortización Fija)</option>
+                            </select>
+                            <p id="methodDescription" class="mt-1 text-xs text-slate-400 transition-all duration-300">
+                                La cantidad destinada a pagar el capital es idéntica en cada periodo. La cuota total decrece con el tiempo a medida que los intereses se reducen.
+                            </p>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div class="pt-4 space-y-2">
+                            <button type="submit" 
+                                class="w-full bg-primary-600 hover:bg-primary-700 text-white py-3 px-4 rounded-lg text-sm font-semibold shadow-sm transition-colors duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2">
+                                <i class="fa-solid fa-calculator"></i> Calcular Amortización
+                            </button>
+                            <button type="button" onclick="resetForm()"
+                                class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 py-2.5 px-4 rounded-lg text-sm font-medium transition-colors duration-200 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-rotate-left"></i> Restablecer Valores
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Columna de Resultados y Gráficos (2/3) -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Alerta informativa o mensaje inicial si es necesario -->
+                <div id="welcomeAlert" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-xl flex items-start gap-3 shadow-xs">
+                    <i class="fa-solid fa-circle-check text-xl text-emerald-600 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-bold text-sm">¡Cálculo Exitoso!</h4>
+                        <p class="text-xs text-emerald-700">Se ha generado la tabla para el activo <strong id="alertAssetName">Vehículo</strong> con el esquema de simulación seleccionado.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjetas de Resumen Financiero -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Tarjeta: Cuota Estimada -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Cuota Periódica</span>
+                            <h3 id="summaryPayment" class="text-2xl font-bold text-slate-950">$0.00</h3>
+                            <p id="summaryPaymentLabel" class="text-xxs text-slate-400">Cuota fija estimada</p>
+                        </div>
+                        <div class="bg-primary-50 p-3 rounded-xl text-primary-600">
+                            <i class="fa-solid fa-money-bill-wave text-xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta: Total Intereses -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Intereses</span>
+                            <h3 id="summaryInterest" class="text-2xl font-bold text-amber-600">$0.00</h3>
+                            <p id="summaryInterestPct" class="text-xxs text-slate-400">0.00% del valor total</p>
+                        </div>
+                        <div class="bg-amber-50 p-3 rounded-xl text-amber-600">
+                            <i class="fa-solid fa-percent text-xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta: Costo Total Real -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Costo Total Real</span>
+                            <h3 id="summaryTotal" class="text-2xl font-bold text-emerald-600">$0.00</h3>
+                            <p class="text-xxs text-slate-400">Costo + Intereses Totales</p>
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-xl text-emerald-600">
+                            <i class="fa-solid fa-piggy-bank text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Amortización -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-primary-600 text-lg"></i>
+                            <h2 class="text-lg font-semibold text-slate-900">Evolución de Pagos y Saldos</h2>
+                        </div>
+                        <span class="text-xs text-slate-400">Gráfico Interactivo</span>
+                    </div>
+                    <div class="relative w-full h-64 md:h-80">
+                        <canvas id="amortizationChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tabla de Resultados -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 gap-4 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-table-list text-primary-600 text-lg"></i>
+                            <div>
+                                <h2 class="text-lg font-semibold text-slate-900">Tabla de Amortización</h2>
+                                <p class="text-xs text-slate-400" id="tableSubtitle">Detalle de todos los periodos</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Acciones sobre la tabla -->
+                        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                            <button id="downloadCsvBtn" onclick="exportToCSV()" class="flex-grow sm:flex-grow-0 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 px-3 rounded-lg text-xs font-medium transition-colors duration-200 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-file-csv text-base text-emerald-600"></i> Descargar CSV
+                            </button>
+                            <button onclick="window.print()" class="flex-grow sm:flex-grow-0 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 px-3 rounded-lg text-xs font-medium transition-colors duration-200 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-print text-base text-slate-500"></i> Imprimir Reporte
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contenedor Responsivo de la Tabla -->
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+                            <thead class="bg-slate-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3.5 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Nº Periodo</th>
+                                    <th scope="col" class="px-6 py-3.5 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Cuota Periódica</th>
+                                    <th scope="col" class="px-6 py-3.5 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Interés del Periodo</th>
+                                    <th scope="col" class="px-6 py-3.5 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Capital Amortizado</th>
+                                    <th scope="col" class="px-6 py-3.5 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Capital Acumulado</th>
+                                    <th scope="col" class="px-6 py-3.5 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Saldo Pendiente</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody" class="bg-white divide-y divide-slate-100">
+                                <!-- Filas generadas dinámicamente mediante JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-slate-100 border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-sm">
+            <p>&copy; 2026 AmortiTech Ecuador. Simulación financiera basada en tasas referenciales bancarias públicas.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-primary-600 transition-colors">Ayuda</a>
+                <span>&bull;</span>
+                <a href="#" class="hover:text-primary-600 transition-colors">Términos financieros</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica de Negocio y Controladores de Eventos -->
+    <script>
+        // Variables globales
+        let amortizationChart = null;
+        let lastCalculationData = null; // Almacena el último resultado para exportación CSV
+
+        // Al iniciar la página cargamos los valores por defecto
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateAmortization();
+            setupDescriptionListener();
+        });
+
+        // Configuración rápida de plantillas BanEcuador
+        function applyBanEcuadorPreset(type) {
+            const assetNameInput = document.getElementById('assetName');
+            const costInput = document.getElementById('assetCost');
+            const yearsInput = document.getElementById('termYears');
+            const interestInput = document.getElementById('annualInterest');
+            const frequencySelect = document.getElementById('frequency');
+            const methodSelect = document.getElementById('method');
+
+            switch(type) {
+                case 'micro':
+                    assetNameInput.value = "Crédito Productivo BanEcuador";
+                    costInput.value = "20000";
+                    yearsInput.value = "5";
+                    interestInput.value = "5.00"; // Tasa ajustada por el usuario
+                    frequencySelect.value = "12"; // Mensual
+                    methodSelect.value = "german"; // Amortización Alemana solicitada
+                    break;
+                case 'agro':
+                    assetNameInput.value = "Tractor y Equipos Agro BanEcuador";
+                    costInput.value = "35000";
+                    yearsInput.value = "8";
+                    interestInput.value = "11.00";
+                    frequencySelect.value = "2"; // Pago semestral
+                    methodSelect.value = "german"; 
+                    break;
+                case 'pyme':
+                    assetNameInput.value = "Maquinaria Industrial PyME BanEcuador";
+                    costInput.value = "60000";
+                    yearsInput.value = "7";
+                    interestInput.value = "11.25";
+                    frequencySelect.value = "12"; // Mensual
+                    methodSelect.value = "german"; 
+                    break;
+            }
+
+            // Actualizar la descripción del método y lanzar el recálculo
+            const event = new Event('change');
+            methodSelect.dispatchEvent(event);
+            
+            calculateAmortization();
+        }
+
+        // Actualizar la descripción dinámica del método seleccionado
+        function setupDescriptionListener() {
+            const methodSelect = document.getElementById('method');
+            const descriptionText = document.getElementById('methodDescription');
+
+            methodSelect.addEventListener('change', () => {
+                if (methodSelect.value === 'french') {
+                    descriptionText.innerText = "Las cuotas periódicas son constantes. Al principio pagas más intereses y menos capital, y hacia el final pagas más capital y menos intereses.";
+                } else {
+                    descriptionText.innerText = "La cantidad destinada a pagar el capital es idéntica en cada periodo. La cuota total decrece con el tiempo a medida que los intereses se reducen.";
+                }
+            });
+        }
+
+        // Restablecer valores predeterminados de la aplicación (Basados en el requerimiento de $20,000 en Sistema Alemán al 5%)
+        function resetForm() {
+            document.getElementById('errorAlert').classList.add('hidden');
+            document.getElementById('assetName').value = "Crédito Productivo BanEcuador";
+            document.getElementById('assetCost').value = "20000";
+            document.getElementById('termYears').value = "5";
+            document.getElementById('annualInterest').value = "5.00";
+            document.getElementById('frequency').value = "12";
+            document.getElementById('method').value = "german";
+            document.getElementById('methodDescription').innerText = "La cantidad destinada a pagar el capital es idéntica en cada periodo. La cuota total decrece con el tiempo a medida que los intereses se reducen.";
+            
+            calculateAmortization();
+        }
+
+        // Función Principal de Cálculos
+        function calculateAmortization() {
+            const errorAlert = document.getElementById('errorAlert');
+            errorAlert.classList.add('hidden'); // Ocultar errores previos
+
+            // Recoger valores del formulario
+            const assetName = document.getElementById('assetName').value || "Activo Sin Nombre";
+            const principal = parseFloat(document.getElementById('assetCost').value);
+            const years = parseInt(document.getElementById('termYears').value);
+            const annualRate = parseFloat(document.getElementById('annualInterest').value) / 100;
+            const frequency = parseInt(document.getElementById('frequency').value);
+            const method = document.getElementById('method').value;
+
+            // Validar entradas básicas con banner interno
+            if (isNaN(principal) || principal <= 0 || isNaN(years) || years <= 0 || isNaN(annualRate) || annualRate < 0) {
+                showError("Por favor ingrese valores numéricos positivos en todos los campos requeridos.");
+                return;
+            }
+
+            if (years > 50) {
+                showError("El plazo máximo permitido para fines de simulación es de 50 años.");
+                return;
+            }
+
+            // Cálculos de frecuencia e intereses periódicos
+            const totalPeriods = years * frequency;
+            const periodicRate = annualRate / frequency;
+
+            let schedule = [];
+            let remainingBalance = principal;
+            let totalInterestPaid = 0;
+            let accumulatedPrincipal = 0;
+
+            // Determinar tipo de cuotas según el método seleccionado
+            if (method === 'french') {
+                // Sistema Francés (Cuota Fija)
+                let periodicPayment = 0;
+                if (periodicRate === 0) {
+                    periodicPayment = principal / totalPeriods;
+                } else {
+                    periodicPayment = principal * (periodicRate * Math.pow(1 + periodicRate, totalPeriods)) / (Math.pow(1 + periodicRate, totalPeriods) - 1);
+                }
+
+                for (let i = 1; i <= totalPeriods; i++) {
+                    const interestForPeriod = remainingBalance * periodicRate;
+                    const principalForPeriod = periodicPayment - interestForPeriod;
+                    
+                    remainingBalance -= principalForPeriod;
+                    // Corregir pequeños desajustes decimales al final
+                    if (remainingBalance < 0.01 || i === totalPeriods) {
+                        remainingBalance = 0;
+                    }
+
+                    accumulatedPrincipal += principalForPeriod;
+                    totalInterestPaid += interestForPeriod;
+
+                    schedule.push({
+                        period: i,
+                        payment: periodicPayment,
+                        interest: interestForPeriod,
+                        principalPaid: principalForPeriod,
+                        accumulatedPrincipal: accumulatedPrincipal,
+                        balance: remainingBalance
+                    });
+                }
+            } else {
+                // Sistema Alemán (Amortización de capital constante)
+                const fixedPrincipalPaid = principal / totalPeriods;
+
+                for (let i = 1; i <= totalPeriods; i++) {
+                    const interestForPeriod = remainingBalance * periodicRate;
+                    const periodicPayment = fixedPrincipalPaid + interestForPeriod;
+                    
+                    remainingBalance -= fixedPrincipalPaid;
+                    if (remainingBalance < 0.01 || i === totalPeriods) {
+                        remainingBalance = 0;
+                    }
+
+                    accumulatedPrincipal += fixedPrincipalPaid;
+                    totalInterestPaid += interestForPeriod;
+
+                    schedule.push({
+                        period: i,
+                        payment: periodicPayment,
+                        interest: interestForPeriod,
+                        principalPaid: fixedPrincipalPaid,
+                        accumulatedPrincipal: accumulatedPrincipal,
+                        balance: remainingBalance
+                    });
+                }
+            }
+
+            // Guardamos datos para futuras acciones como exportar a CSV
+            lastCalculationData = {
+                assetName,
+                principal,
+                years,
+                annualRate,
+                frequency,
+                method,
+                totalInterestPaid,
+                schedule
+            };
+
+            // Renderizar UI, Tablas y Gráficos
+            renderSummary(schedule, totalInterestPaid, principal, method);
+            renderTable(schedule);
+            renderChart(schedule);
+
+            // Mostrar banner de cálculo exitoso
+            const alertBox = document.getElementById('welcomeAlert');
+            const alertName = document.getElementById('alertAssetName');
+            alertName.innerText = assetName;
+            alertBox.classList.remove('hidden');
+        }
+
+        // Mostrar un error descriptivo en la interfaz
+        function showError(message) {
+            const errorAlert = document.getElementById('errorAlert');
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.innerText = message;
+            errorAlert.classList.remove('hidden');
+            errorAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Renderizar Tarjetas de Resumen
+        function renderSummary(schedule, totalInterest, principal, method) {
+            const summaryPayment = document.getElementById('summaryPayment');
+            const summaryPaymentLabel = document.getElementById('summaryPaymentLabel');
+            const summaryInterest = document.getElementById('summaryInterest');
+            const summaryInterestPct = document.getElementById('summaryInterestPct');
+            const summaryTotal = document.getElementById('summaryTotal');
+
+            // En el sistema alemán la cuota varía. Mostramos la primera y la última cuota.
+            if (method === 'german') {
+                const firstPayment = formatCurrency(schedule[0].payment);
+                const lastPayment = formatCurrency(schedule[schedule.length - 1].payment);
+                summaryPayment.innerText = `${firstPayment}...`;
+                summaryPaymentLabel.innerHTML = `<span class="text-amber-600 font-medium">Decreciente</span>. 1ª: ${firstPayment} | Última: ${lastPayment}`;
+            } else {
+                summaryPayment.innerText = formatCurrency(schedule[0].payment);
+                summaryPaymentLabel.innerText = "Cuota fija periódica";
+            }
+
+            summaryInterest.innerText = formatCurrency(totalInterest);
+            
+            // Porcentaje del interés sobre el valor inicial
+            const interestPct = ((totalInterest / principal) * 100).toFixed(2);
+            summaryInterestPct.innerText = `${interestPct}% del costo del activo`;
+
+            // Costo total real del activo
+            const totalRealCost = principal + totalInterest;
+            summaryTotal.innerText = formatCurrency(totalRealCost);
+        }
+
+        // Formatear números a moneda estándar (Dólares USD)
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('es-EC', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(value);
+        }
+
+        // Renderizar la tabla de amortización de manera rápida y estilizada
+        function renderTable(schedule) {
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = ''; // Limpiar filas anteriores
+
+            schedule.forEach((row) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors duration-150";
+
+                tr.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-xs font-semibold text-slate-500 text-center bg-slate-50/50">${row.period}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-medium text-slate-900">${formatCurrency(row.payment)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right text-amber-600">${formatCurrency(row.interest)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right text-emerald-600">${formatCurrency(row.principalPaid)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-500">${formatCurrency(row.accumulatedPrincipal)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-semibold ${row.balance === 0 ? 'text-primary-700' : 'text-slate-800'}">${formatCurrency(row.balance)}</td>
+                `;
+
+                tableBody.appendChild(tr);
+            });
+
+            // Actualizar subtítulo de tabla
+            const frequencyLabel = document.getElementById('frequency').options[document.getElementById('frequency').selectedIndex].text;
+            const methodLabel = document.getElementById('method').options[document.getElementById('method').selectedIndex].text;
+            document.getElementById('tableSubtitle').innerText = `Detalle del Plan: ${methodLabel} - Frecuencia: ${frequencyLabel}`;
+        }
+
+        // Dibujar y actualizar el gráfico con Chart.js
+        function renderChart(schedule) {
+            const labels = schedule.map(r => `P${r.period}`);
+            const balances = schedule.map(r => r.balance);
+            const accumulatedPrincipals = schedule.map(r => r.accumulatedPrincipal);
+            
+            if (amortizationChart) {
+                // Si el gráfico ya existe, lo destruimos para volverlo a pintar
+                amortizationChart.destroy();
+            }
+
+            const ctx = document.getElementById('amortizationChart').getContext('2d');
+            
+            amortizationChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Saldo Pendiente ($)',
+                            data: balances,
+                            borderColor: '#16a34a', // Verde BanEcuador
+                            backgroundColor: 'rgba(22, 163, 74, 0.05)',
+                            fill: true,
+                            tension: 0.2,
+                            borderWidth: 2.5,
+                            pointRadius: 1,
+                            pointHoverRadius: 4,
+                        },
+                        {
+                            label: 'Capital Pagado Acumulado ($)',
+                            data: accumulatedPrincipals,
+                            borderColor: '#0284c7', // Azul cielo de contraste
+                            backgroundColor: 'rgba(2, 132, 199, 0.05)',
+                            fill: true,
+                            tension: 0.2,
+                            borderWidth: 2,
+                            pointRadius: 1,
+                            pointHoverRadius: 4,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                boxWidth: 6,
+                                font: {
+                                    size: 11,
+                                    family: 'sans-serif'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            padding: 10,
+                            bodyFont: { size: 12 },
+                            titleFont: { weight: 'bold' },
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' }).format(context.parsed.y);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                maxTicksLimit: 12,
+                                font: { size: 10 }
+                            }
+                        },
+                        y: {
+                            border: { dash: [4, 4] },
+                            ticks: {
+                                font: { size: 10 },
+                                callback: function(value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Exportación de la Tabla de Amortización a CSV
+        function exportToCSV() {
+            if (!lastCalculationData) return;
+
+            const { assetName, method, schedule } = lastCalculationData;
+            
+            // Construir contenido CSV
+            let csvContent = "data:text/csv;charset=utf-8,";
+            
+            // Encabezados informativos de configuración del cálculo
+            csvContent += `Reporte de Amortizacion para Activo: ${assetName}\n`;
+            csvContent += `Metodo: ${method === 'french' ? 'Sistema Frances (Cuota Fija)' : 'Sistema Aleman (Amortizacion Constante)'}\n\n`;
+            
+            // Cabeceras de la tabla
+            csvContent += "Periodo,Cuota Periodica,Interes,Capital Amortizado,Capital Acumulado,Saldo Pendiente\n";
+
+            // Recorrer filas de amortización
+            schedule.forEach((row) => {
+                const line = [
+                    row.period,
+                    row.payment.toFixed(2),
+                    row.interest.toFixed(2),
+                    row.principalPaid.toFixed(2),
+                    row.accumulatedPrincipal.toFixed(2),
+                    row.balance.toFixed(2)
+                ].join(",");
+                csvContent += line + "\n";
+            });
+
+            // Descargar el archivo simulando clic
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            
+            // Generar nombre descriptivo de archivo
+            const safeName = assetName.toLowerCase().replace(/[^a-z0-9]/g, "_");
+            link.setAttribute("download", `amortizacion_banecuador_${safeName}.csv`);
+            document.body.appendChild(link); // Requerido para Firefox
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
